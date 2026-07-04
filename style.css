@@ -1,0 +1,141 @@
+* {
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, white, black);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 16px 20px;
+}
+
+main {
+    width: 100%;
+    flex: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 16px 20px;
+    text-align: center;
+}
+
+div {
+    margin: 2px;
+}
+
+.yao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 100%;
+}
+
+.yang, .yin {
+    width: 100%;
+    height: 30px;
+    margin: 10px;
+}
+
+:not(.active)>.yin{
+    display: none;
+}
+
+.yao div{
+    background-color: black;
+}
+
+.sixty-four {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 50%;
+    text-align: center;
+    font-size: 64px;
+    color: white;
+}
+
+.eight {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 50%;
+    text-align: center;
+    font-size: 64px;
+    color: white;
+}
+
+.upper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 90%;
+    height: 50%;
+    margin-bottom: 0px;
+}
+
+.lower {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 90%;
+    height: 50%;
+    margin-top: 0px;
+}
+
+.describe {
+    height: auto;
+}
+
+
+
+main>div>div {
+    flex: 1;
+}
+
+.yao[data-yaoci]:hover::after {
+    content: attr(data-yaoci);
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(20, 20, 20, 0.95);
+    color: #ffffff;
+    font-size: 14px;
+    white-space: nowrap;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    pointer-events: none;
+}

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh_TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>六十四卦</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header></header>
+    <main>
+        <div style="display: flex; width: 100%; margin: auto;">
+            <div style="display: flex;">
+                <div class="sixty-four">
+                    <div class="upper">
+                        <div class="yao six">
+                            <div class="yang"></div>
+                            <div class="yin"></div>
+                        </div>
+                        <div class="yao five">
+                            <div class="yang"></div>
+                            <div class="yin"></div>
+                        </div>
+                        <div class="yao four">
+                            <div class="yang"></div>
+                            <div class="yin"></div>
+                        </div>
+                    </div>
+                    <div class="lower">
+                        <div class="yao three">
+                            <div class="yang"></div>
+                            <div class="yin"></div>
+                        </div>
+                        <div class="yao two">
+                            <div class="yang"></div>
+                            <div class="yin"></div>
+                        </div>
+                        <div class="yao one">
+                            <div class="yang"></div>
+                            <div class="yin"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="eight">
+                    <div class="upper">上卦</div>
+                    <div class="lower">下卦</div>
+                </div>
+            </div>
+            <div class="describe"></div>
+        </div>
+    </main>
+    <footer></footer>
+</body>
+</html>
+
+<script>
+    let one = document.querySelector(".one");
+    let two = document.querySelector(".two");
+    let three = document.querySelector(".three");
+    let four = document.querySelector(".four");
+    let five = document.querySelector(".five");
+    let six = document.querySelector(".six");
+
+    let eightUpper = document.querySelector(".eight .upper");
+    let eightLower = document.querySelector(".eight .lower");
+
+    let describe = document.querySelector(".describe");
+
+    const bagua = [
+        "坤為地<br>🌍",
+        "震為雷<br>⚡",
+        "坎為水<br>🌊",
+        "兌為澤<br>💦",
+        "艮為山<br>⛰️",
+        "離為火<br>🔥",
+        "巽為風<br>🍃",
+        "乾為天<br>☀️"
+    ];
+
+    const hexagrams = [
+        "坤為地 🌍", "雷地豫 🎉", "火地晉 🌅", "澤地萃 🤝", "水地比 👥", "風地觀 👀", "山地剝 🍂", "天地否 🛑",
+        "地雷復 🌱", "震為雷 ⚡", "火雷噬嗑 🦷", "澤雷隨 ⛵", "水雷屯 🌧️", "風雷益 📈", "山雷頤 👄", "天雷無妄 🌪️",
+        "地火明夷 🌘", "雷火豐 🍇", "離為火 🔥", "澤火革 🛠️", "水火既濟 🚢", "風火家人 🏡", "山火賁 🎨", "天火同人 🤝",
+        "地澤臨 🌾", "雷澤歸妹 💍", "火澤睽 🔥", "兌為澤 💦", "水澤節 ⏳", "風澤中孚 🦅", "山澤損 ⚖️", "天澤履 👞",
+        "地水師 🪖", "雷水解 🔓", "火水未濟 🛶", "澤水困 🪤", "坎為水 🌊", "風水渙 💨", "山水蒙 🌪️", "天水訟 ⚖️",
+        "地風升 📈", "雷風恆 🔄", "火風鼎 🏺", "澤風大過 🪵", "水風井 🧺", "巽為風 🍃", "山風蠱 🐛", "天風姤 🌬️",
+        "地山謙 🌾", "雷山小過 🐦", "火山旅 🧳", "澤山咸 💞", "水山蹇 🧗", "風山漸 ⛰️", "艮為山 ⛰️", "天山遯 ⛰️",
+        "地天泰 🍀", "雷天大壯 💪", "火天大有 🌞", "澤天夬 🌊", "水天需 🌤️", "風天小畜 ☁️", "山天大畜 🏦", "乾為天 ☀️"
+    ];
+
+    let hexagramsData = {};
+
+    let currentTab = "classic";
+
+    fetch('data.json')
+        .then(response => response.json())
+        .then(data => {
+            hexagramsData = data;
+            guaCheck();
+        })
+        .catch(error => {
+            console.error("error: ", error);
+            guaCheck();
+        });
+    
+    function switchTab(tabName){
+        currentTab = tabName;
+        guaCheck();
+    }
+
+    function guaCheck(){
+        let gua = 0;
+        let lowerGua = 0;
+        let upperGua = 0;
+
+        if(one.classList.contains("active")){
+            gua += 0;
+            lowerGua += 0;
+        }else {
+            gua += 1;
+            lowerGua += 1;
+        }
+
+        if(two.classList.contains("active")){
+            gua += 0;
+            lowerGua += 0;
+        }else {
+            gua += 2;
+            lowerGua += 2;
+        }
+
+        if(three.classList.contains("active")){
+            gua += 0;
+            lowerGua += 0;
+        }else {
+            gua += 4;
+            lowerGua += 4;
+        }
+
+        if(four.classList.contains("active")){
+            gua += 0;
+            upperGua += 0;
+        }else {
+            gua += 8;
+            upperGua += 1;
+        }
+
+        if(five.classList.contains("active")){
+            gua += 0;
+            upperGua += 0;
+        }else {
+            gua += 16;
+            upperGua += 2;
+        }
+
+        if(six.classList.contains("active")){
+            gua += 0;
+            upperGua += 0;
+        }else {
+            gua += 32;
+            upperGua += 4;
+        }
+
+        let lowerText = bagua[lowerGua];
+        let upperText = bagua[upperGua];
+        eightLower.innerHTML = lowerText;
+        eightUpper.innerHTML = upperText;
+
+        let currentGua = hexagrams[gua];
+
+        if(gua in hexagramsData){
+            let currentGua = hexagramsData[gua];
+
+            if (hexagramsData[gua] && hexagramsData[gua].classic && hexagramsData[gua].classic.yaoci && hexagramsData[gua].classic.yaoci.length >= 6) {
+            let targetYaoData = hexagramsData[gua].classic.yaoci;
+            one.setAttribute("data-yaoci", targetYaoData[0]);
+            two.setAttribute("data-yaoci", targetYaoData[1]);
+            three.setAttribute("data-yaoci", targetYaoData[2]);
+            four.setAttribute("data-yaoci", targetYaoData[3]);
+            five.setAttribute("data-yaoci", targetYaoData[4]);
+            six.setAttribute("data-yaoci", targetYaoData[5]);
+        } else {
+            if (gua === 63) {
+                one.setAttribute("data-yaoci", "初九：潛龍，勿用。");
+                two.setAttribute("data-yaoci", "九二：見龍在田，利見大人。");
+                three.setAttribute("data-yaoci", "九三：君子終日乾乾，夕惕若，厲，无咎。");
+                four.setAttribute("data-yaoci", "九四：或躍在淵，无咎。");
+                five.setAttribute("data-yaoci", "九五：飛龍在天，利見大人。");
+                six.setAttribute("data-yaoci", "上九：亢龍有悔。");
+            } else {
+                // 其他真的完全沒資料的卦，才移除屬性
+                [one, two, three, four, five, six].forEach(y => y.removeAttribute("data-yaoci"));
+            }
+        }
+
+            let tabContentHTML = "";
+
+            if(currentTab === "classic"){
+                let yaoListHTML = currentGua.classic.yaoci.map(yao => `${yao}`).join('<br>');
+                tabContentHTML = `
+                    <div style="font-family: 'Noto Serif TC', serif; letter-spacing: 0.5px; margin-top: 15px;">
+                        <p style="margin-bottom: 18px; color: yellow; font-size: 16px;">
+                            <strong>【卦辭】</strong>${currentGua.classic.guaci}
+                        </p>
+                        <p style="margin-bottom: 18px; color: yellow; font-size: 16px">
+                            <strong>【象曰】</strong>
+                            ${currentGua.classic.xiang}
+                        </p>
+                        <div style="margin-bottom: 14px; color: rgba(255, 255, 255, 0.85); background: rgba(0, 0, 0, 0.2); padding: 14px; border-radius: 8px; line-height: 1.8;">
+                            <span style="display: block; margin-bottom: 8px; color: white; font-weight: bold;">【爻辭原文】</span>
+                            ${yaoListHTML}
+                        </div>
+                    </div>
+                `;
+            }else if(currentTab === "vernacular"){
+                tabContentHTML = `
+                    <div style="padding: 15px; background: rgba(255, 255, 255, 0.03); border-radius: 8px; border-left: 4px solid blue">
+                        ${currentGua.vernacular || "暫無白話註解"}
+                    </div>
+                `;
+            }else if(currentTab === "psychology"){
+                tabContentHTML = `
+                    <div style="margin-top: 15px; padding: 15px; text-align: justify; font-size: 14px; background: rgba(255, 255, 255, 0.03); border-radius: 8px; border-left: 4px solid violet">
+                        ${currentGua.psychology || "暫無心理學註解"}
+                    </div>
+                `;
+            }
+
+            describe.innerHTML = `
+                <div style="max-height: 85vh; padding-right: 8px; overflow-y: auto; font-family: 'Microsoft JhengHei', sans-serif; line-height: 1.8; color: white">
+                    <div style="font-size: 14px; opacity: 0.5;">
+                        數值編碼：${gua}
+                    </div>
+                    <div style="margin-bottom: 10px; font-size: 32px; font-weight: bold;">
+                        ${currentGua.name}
+                    </div>
+                    ${tabContentHTML}
+                </div>
+            `;
+        }else {
+            describe.innerHTML = `
+                <div style="font-family: 'Microsoft JhengHei', sans-serif; color: white;">
+                    <div style="font--size: 14px; opacity: 0.5;">
+                        數值編碼：${gua}
+                    </div>
+                    <div style="margin-bottom: 10px; font-size: 32px; font-weight: bold;">
+                        ${currentGua}
+                    </div>
+                </div>
+            `
+        }
+
+        
+    }
+
+    one.addEventListener("click", function(){
+        this.classList.toggle('active')
+        guaCheck();
+    })
+
+    two.addEventListener("click", function(){
+        this.classList.toggle('active')
+        guaCheck();
+    })
+
+    three.addEventListener("click", function(){
+        this.classList.toggle('active')
+        guaCheck();
+    })
+
+    four.addEventListener("click", function(){
+        this.classList.toggle('active')
+        guaCheck();
+    })
+
+    five.addEventListener("click", function(){
+        this.classList.toggle('active')
+        guaCheck();
+    })
+
+    six.addEventListener("click", function(){
+        this.classList.toggle('active')
+        guaCheck();
+    })
+</script>
